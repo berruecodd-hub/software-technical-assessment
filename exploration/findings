@@ -1,0 +1,22 @@
+Since this is a dataset im unfamiliar with, what i wanted to do with missing values was see and analyse what those columns represent and decide what common strategy for NA would fit the best. Does it affect if I just drop the row? What if i use the average for numeric values? Do some of the values depend on what machine is running?
+
+I saw some missing values in cycletime with a production status of both "downtime" and "completed". I needed to see the average times for each possible value in production status to see what method was best. (This actually helps with one of the 5 metrics)
+
+Next, missing values in Machine ID. I wanted to see if all machines manufacture all possible products. This way I can decide what to do with those missing IDs. This may help if i decide to go with the AI engineering specialisation, creating a model that predict which machine is most likely to have produced said product.
+
+I saw some missing temperature values. What I wanted to discover is if the temperature fluctuates depending on the product, for this i also got the average. It turns out there is not much of a difference, they are all around 45 degrees.
+
+Finally, i noticed that in the multiple values that defect count can have ranges from -1 to 3. This is clearly an error. For a moment I thought about discarding all inputs from any machine that output a -1, it could mean all records from it are faulty if it is substracting one from the defect count. But after making another csv to check it i saw that only one machine had that value and also had defect couts of 0, this means it is not substracting from every single count. 
+
+This is what i've decided:
+ 1. For Machine ID i will insert a default value of "unknown". I cannot just drop the column or rows as i then wouldnt be able to calculate the new metric of Production Count by Machine
+ 2. For Cycle Time i will use an average depending on what the value for Production Status
+ 3. For the missing temperature values, since there is not a big difference in temperature values, i decided to use the average for them, without taking into account product id. This, however, is only viable since the new 5 metrics are non reliable on this information, if they were the best option might be to build a model that can accurately predict what the value would be. It could also be kept as naan, but for the sake of handling these missing values, i decided otherwise. If negative temperature then also replace with average.
+ 4. For the incorrect value of defect count of -1 in machine 3 I believe its best to change it to naan and not count it. We keep the rest of the values for other metrics but ignore it for the total errors count.
+
+For the other columns that have no missing values, i also needed to plan what I should do if it ever receives another data where those columns have missing data.
+ 1. TimeStamp will be left as 'Unknown'. It is quite difficult to have missing values here since it is independent on any other value and should be directly registered by the system. I cannot drop the column either as it is critical for audits and other purposes.
+ 2. Product ID will receive the same treatment as Machine ID by the findings I made.
+ 3. Production Status is a difficult one. We can safely say that if Cycle time is 0 it must probably will be in DownTime. Then i decided to explore if completed and rejected depended on the total defects but its not that obvious. I'll leave these empty values as they are, but a predective model might be helpful.
+ 4. For temperature since I found the average across all results is around 45 i'd change all incomplete data with the average
+

@@ -1,0 +1,10 @@
+Timestamp,Machine ID,Product ID,Cycle Time,Production Status,Defect Count,Temperature
+2026-11-02 09:33:00,MC-008,PRD-001,,Completed,0,50.81
+2026-11-02 13:45:00,MC-004,PRD-003,61.1,Completed,0,
+2026-11-03 01:12:00,MC-001,PRD-005,,Completed,0,35.59
+2026-11-04 03:15:00,MC-002,PRD-005,60.65,Completed,0,
+2026-11-04 07:00:00,,PRD-001,52.88,Completed,0,50.51
+2026-11-04 14:21:00,MC-008,PRD-002,,Downtime,0,47.69
+2026-11-05 22:12:00,MC-005,PRD-003,0.0,Downtime,0,
+2026-11-06 09:00:00,,PRD-003,60.03,Completed,0,47.4
+2026-11-06 14:42:00,MC-007,PRD-005,,Completed,0,45.22
