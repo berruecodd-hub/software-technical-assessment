@@ -9,14 +9,16 @@ I saw some missing temperature values. What I wanted to discover is if the tempe
 Finally, i noticed that in the multiple values that defect count can have ranges from -1 to 3. This is clearly an error. For a moment I thought about discarding all inputs from any machine that output a -1, it could mean all records from it are faulty if it is substracting one from the defect count. But after making another csv to check it i saw that only one machine had that value and also had defect couts of 0, this means it is not substracting from every single count. 
 
 This is what i've decided:
- 1. For Machine ID i will insert a default value of "unknown". I cannot just drop the column or rows as i then wouldnt be able to calculate the new metric of Production Count by Machine
- 2. For Cycle Time i will use an average depending on what the value for Production Status
+ 1. For Machine ID i will insert a default value of "unknown". I cannot just drop the column or rows as i then wouldn't be able to calculate the new metric of Production Count by Machine
+ 2. For Cycle Time i will use an average depending on what the value for Production Status, if it is downtime it will be turned to 0, otherwise it should be the average. This has to be done after filling and cleaning Production Status
  3. For the missing temperature values, since there is not a big difference in temperature values, i decided to use the average for them, without taking into account product id. This, however, is only viable since the new 5 metrics are non reliable on this information, if they were the best option might be to build a model that can accurately predict what the value would be. It could also be kept as naan, but for the sake of handling these missing values, i decided otherwise. If negative temperature then also replace with average.
  4. For the incorrect value of defect count of -1 in machine 3 I believe its best to change it to naan and not count it. We keep the rest of the values for other metrics but ignore it for the total errors count.
 
 For the other columns that have no missing values, i also needed to plan what I should do if it ever receives another data where those columns have missing data.
- 1. TimeStamp will be left as 'Unknown'. It is quite difficult to have missing values here since it is independent on any other value and should be directly registered by the system. I cannot drop the column either as it is critical for audits and other purposes.
+ 1. TimeStamp will be left as 'Unknown'. It is quite difficult to have missing values here since it is independent on any other value and should be directly registered by the system. I cannot drop the column either as it is critical for audits and other purposes. The data type is str so i will convert it to datetime 
  2. Product ID will receive the same treatment as Machine ID by the findings I made.
  3. Production Status is a difficult one. We can safely say that if Cycle time is 0 it must probably will be in DownTime. Then i decided to explore if completed and rejected depended on the total defects but its not that obvious. I'll leave these empty values as they are, but a predective model might be helpful.
  4. For temperature since I found the average across all results is around 45 i'd change all incomplete data with the average
 
+#### Problem with cleaning chain of Production Status and Cylce Time:
+    The plan is to fill the Production Status based on cycle time and viseversa. But what happens when both data are missing? There is no safe way to correctly predict their values with the rest of the data. Defects count doesn't directly tell any of them, completed and downtime can have 0 defects. Rejected and completed can have more than 1. For that case these rows should be deleted as to not affect data.
