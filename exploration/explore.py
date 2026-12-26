@@ -23,3 +23,5 @@ ProdPerMachine.to_csv('exploration/outputs/prodictsPerMachine.csv', index=False)
 
 machine= df.loc[df['Defect Count']== -1]
 print(machine)
+
+print(df[df.isna().any(axis=1)])
