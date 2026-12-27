@@ -1,0 +1,3 @@
+Timestamp,Machine ID,Product ID,Cycle Time,Production Status,Defect Count,Temperature,Has Errors
+2026-01-01 08:00:00,MC-001,PRD-001,50.0,COMPLETED,0.0,70.0,False
+2026-01-01 09:00:00,MC-002,PRD-002,55.0,REJECTED,1.0,71.5,False

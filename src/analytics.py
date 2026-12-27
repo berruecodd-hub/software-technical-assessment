@@ -4,7 +4,14 @@ def analysis(df: pd.DataFrame, deletedRows):
     #The five new metrics are:
     #1. Total number of input records
     TotalRows = len(df) + deletedRows
-
+    if TotalRows == 0:
+        return {
+            "Total number of input records": 0,
+            "Average production time": 0.0,
+            "Total defects": 0,
+            "Production count by machine": {},
+            "Percentage of records with error": 0.0,
+        }
     #2. Average Cycle Time
     avgTime = float(round(df.loc[df['Production Status'] != 'DOWNTIME', 'Cycle Time'].mean(), 2))
         

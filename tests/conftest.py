@@ -3,7 +3,7 @@ import pandas as pd
 
 
 @pytest.fixture
-def buildDataFrame():
+def buildDataFrameProcessing():
     test_data = {
         'Timestamp': [
             'invalid date',
@@ -92,3 +92,24 @@ def buildDataFrame():
     }
     test_df = pd.DataFrame(test_data)
     return test_df
+
+@pytest.fixture
+def allValid():
+    valid_df = pd.DataFrame({
+            'Timestamp': ['2026-01-01 08:00:00', '2026-01-01 09:00:00'],
+            'Machine ID': ['MC-001', 'MC-002'],
+            'Product ID': ['PRD-001', 'PRD-002'],
+            'Cycle Time': [50.0, 55.0],
+            'Production Status': ['COMPLETED', 'REJECTED'],
+            'Defect Count': [0, 1],
+            'Temperature': [70.0, 71.5],
+        })
+    return valid_df
+
+@pytest.fixture
+def emptyDf():
+    empty_df = pd.DataFrame(columns=[
+            'Timestamp', 'Machine ID', 'Product ID', 'Cycle Time',
+            'Production Status', 'Defect Count', 'Temperature'
+        ])
+    return empty_df

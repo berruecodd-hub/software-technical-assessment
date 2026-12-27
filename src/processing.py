@@ -79,4 +79,6 @@ def dataProcessing(df: pd.DataFrame):
     newDf.loc[newDf['Temperature'].isna(), 'Has Errors']=True
     newDf['Temperature']=newDf['Temperature'].fillna(avgTemp)
 
+    newDf.to_csv("Projsjac.csv", index=False)
+
     return(newDf, deletedRows)
