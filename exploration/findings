@@ -22,3 +22,10 @@ For the other columns that have no missing values, i also needed to plan what I 
 
 #### Problem with cleaning chain of Production Status and Cylce Time:
     The plan is to fill the Production Status based on cycle time and viseversa. But what happens when both data are missing? There is no safe way to correctly predict their values with the rest of the data. Defects count doesn't directly tell any of them, completed and downtime can have 0 defects. Rejected and completed can have more than 1. For that case these rows should be deleted as to not affect data.
+
+
+I was thinking too about possible invalid values, not only naans. For example, empty strings or negative values in temperature.
+For the Status i will put it back as naan, if the cycle time is 0 it will change back to "DOWNTIME", otheriwise it will stat as naan as i decided earlier.
+For the Machine ID and Product ID i'll change them to UNKNOWN
+For the temperature i'll change them to naan, from there the rest of the scripts already deals with them according to their status
+For the defects I'll also change them to NA as to not count them

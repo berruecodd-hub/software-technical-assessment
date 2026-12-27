@@ -1,6 +1,6 @@
 import pandas as pd
 
-def dataProcessing(df):
+def dataProcessing(df: pd.DataFrame):
     #Initialise the data frame that will be returned
     newDf=df.copy()
     #Adding boolean flag to knwo which rows had errors for future metrics
@@ -16,10 +16,35 @@ def dataProcessing(df):
     newDf['Machine ID']=newDf['Machine ID'].str.upper()
     newDf['Product ID']=newDf['Product ID'].str.upper()
 
+    #Making sure there are no spaces before or after a string of letters
+    newDf['Production Status'] = newDf['Production Status'].str.strip()
+    newDf['Machine ID']=newDf['Machine ID'].str.strip()
+    newDf['Product ID']=newDf['Product ID'].str.strip()
+
+    #Checking there are not empty "" values, not only naan
+    validStatus=['COMPLETED', 'REJECTED', 'DOWNTIME']
+    newDf.loc[(~newDf['Production Status'].isin(validStatus)) & (newDf['Production Status'].notna()), 'Has Errors']=True
+    newDf.loc[(~newDf['Production Status'].isin(validStatus)) & (newDf['Production Status'].notna()), 'Production Status']=pd.NA
+
+    validMachine=['MC-001','MC-002','MC-003','MC-004','MC-005','MC-006','MC-007','MC-008']
+    newDf.loc[(~newDf['Machine ID'].isin(validMachine)) & (newDf['Machine ID'].notna()), 'Has Errors']=True
+    newDf.loc[(~newDf['Machine ID'].isin(validMachine)) & (newDf['Machine ID'].notna()), 'Machine ID']=pd.NA
+    
+    validProduct=['PRD-001','PRD-002','PRD-003','PRD-004','PRD-005']
+    newDf.loc[(~newDf['Product ID'].isin(validProduct)) & (newDf['Product ID'].notna()), 'Has Errors']=True
+    newDf.loc[(~newDf['Product ID'].isin(validProduct)) & (newDf['Product ID'].notna()), 'Product ID']=pd.NA
+
+    newDf.loc[newDf['Temperature']<0, 'Has Errors']=True
+    newDf.loc[newDf['Temperature']<0, 'Temperature']=pd.NA
+
+    newDf.loc[newDf['Cycle Time']<0, 'Has Errors']=True
+    newDf.loc[newDf['Cycle Time']<0, 'Cycle Time']=pd.NA
+    
+
     #Machine ID turn naan values to 'UNKNOWN'
     newDf.loc[newDf['Machine ID'].isna(), 'Has Errors']=True
     newDf['Machine ID'] = newDf['Machine ID'].fillna('UNKNOWN')
-
+    
 
     #Product ID naan values to 'UNKNOWN'
     newDf.loc[newDf['Product ID'].isna(), 'Has Errors']=True
