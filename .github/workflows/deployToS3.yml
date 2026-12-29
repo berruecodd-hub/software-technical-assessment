@@ -1,0 +1,29 @@
+name: Upload Website
+
+on:
+  push:
+    branches:
+      - AWS-version
+    paths:
+      - 'src/static/**'
+      - '.github/workflows/deployToS3.yml'
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v4
+
+      - name: AWS authentication with OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::609092547002:role/git-s3-technicalAssessment
+          aws-region: us-east-1
+
+      - name: sync with S3 bucket
+        run: aws s3 sync src/static/ s3://technical-assessment-609092547002-us-east-1-an --follow-symlinks --delete
