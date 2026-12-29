@@ -5,8 +5,7 @@ from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak
 
 #Generates a PDF with the 5 metrics and a comparison of rows flagged with errors
-def generateReport(metrics: dict, processed: pd.DataFrame, original: pd.DataFrame):
-    fileName = 'Final Report.pdf'
+def generateReport(metrics: dict, processed: pd.DataFrame, original: pd.DataFrame, fileName: str = 'Final Report.pdf'):    
     doc = SimpleDocTemplate(fileName, pagesize=landscape(letter))
     styles = getSampleStyleSheet()
     elements = []
