@@ -78,6 +78,17 @@ This will execute the pipeline previously described:
 1. Loads and cleans the dataset returning a new dataset with missing and invalid values managed, as well as a counter for unrecoverable rows.
 2. Computes the 5 productions metrics.
 3. Generates the final pdf report with metrics and rows with errors.
+### FastAPI Server (Local)
+Start the API locally:
+```bash
+uvicorn src.app:app --reload
+```
+It will provide an open port to see the page with the next possible routes:
+* **Landing page:** http://127.0.0.1:8000/
+
+* **Inline PDF report:** http://127.0.0.1:8000/report
+
+* **Interactive API docs:** http://127.0.0.1:8000/docs
 
 ## Sample Results
 [View Sample PDF Report](SampleReport.pdf) or visit the web page https://danielberrueco-technical-assessment.onrender.com/
