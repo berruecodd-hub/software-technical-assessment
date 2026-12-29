@@ -2,12 +2,14 @@
 
 **Done by Dilan Daniel Sandoval Berrueco as part of the technical evaluation**
 
+### Now live on https://danielberrueco-technical-assessment.onrender.com/
+
 ## Problem Description
 A production line generates operating records. Build a program that processes
 those records and reports production metrics.
 
 ## Solution Architecture
-The project uses a modular, pipeline-style architecture that separates data ingestion, cleaning, analytics, and reporting into independent components. This makes it easier for future adjustments and API implementation.
+The project uses a modular, pipeline-style architecture that separates data ingestion, cleaning, analytics, and reporting into independent components which have made it possible for implementation of FastAPI and deployment on Render.
 
 ### Data Flow
 `Raw CSV` → **`processing.py`** → *(Clean DataFrame + `deletedRows`)* → **`analytics.py`** → *(Metrics Dictionary)* → **PDF Report**
@@ -16,6 +18,7 @@ The project uses a modular, pipeline-style architecture that separates data inge
 * **`main.py`** Loads the input dataset, passes data between modules and triggers report generation.
 * **`processing.py` (Data Cleaning):** Implements a pure function, `dataProcessing(df)`, that standardizes casing, parses timestamps, imputes missing values according to business rules, drops unrecoverable rows, and flags row-level anomalies in a `Has Errors` column. Returns `(newDf, deletedRows)`.
 * **`analytics.py` (Metrics):** Implements `analysis(df, deletedRows)` to compute the five core manufacturing KPIs (Key Performance Indicator) as a dictionary.
+* **`app.py` (FastAPI):** python file that build the API routes for deployment on a free hosting service. It provides the landing html page and invokes `main.py`'s orchestrator function to generate the final report.
 * **PDF Reporting (`reportlab`):** Takes the processed metrics dictionary to generate a comprehensive and readable pdf file as well as printing rows that had errors along with the originals for quick comparison.
 * **Automated Tests (`pytest` / `pytest-mock`):** Validates cleaning rules, edge cases, and metric calculations independently of the entry point.
 
@@ -37,12 +40,17 @@ After a complete analysis of the original data on what each datum represents and
 
 ** (Process and more detailed findings can be found in this repository in the `exploration` folder)
 
+### End to End Pipeline
+![Analytics, Reporting, and FastAPI Serving Pipeline](src/static/assets/pipeline.png)
+
 ## Technologies Used
 * **Language:** Python 3.14.3
 * **Data Processing:** `pandas 3.1.2` (CSV ingestion, type coercion, null imputation, and aggregations)
 * **PDF Reporting:** `reportlab 5.2.0` (automated generation of the summary analytics report)
 * **Testing:** `pytest 9.2.0` (unit tests)
+* **Frontend:** Template for a landing `HTML` page with `CSS` stylesheet.
 * **Version Control** `git`
+* **Free Hosting Platform:** used Render for live deployment, providing the following URL: https://danielberrueco-technical-assessment.onrender.com/
 
 ## Installation Instructions
 1. Clone the repository:
@@ -72,7 +80,8 @@ This will execute the pipeline previously described:
 3. Generates the final pdf report with metrics and rows with errors.
 
 ## Sample Results
-For a full sample consult `Final Report.pdf` in the root of this repository.
+[View Sample PDF Report](SampleReport.pdf) or visit the web page https://danielberrueco-technical-assessment.onrender.com/
+
 
 ## Tests Performed
 Run the automated test suite with:
