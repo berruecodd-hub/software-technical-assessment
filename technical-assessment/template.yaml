@@ -1,0 +1,57 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  technical-assessment
+
+  SAM Template for the manufacturing data processing & PDF reporting pipeline
+
+Globals:
+  Function:
+    Timeout: 30
+    MemorySize: 512
+
+Resources:
+  ReportApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      StageName: Prod
+      BinaryMediaTypes:
+        - '*/*'
+      Cors:
+        AllowMethods: "'GET,OPTIONS'"
+        AllowHeaders: "'Content-Type'"
+        AllowOrigin: "'http://technical-assessment-609092547002-us-east-1-an.s3-website-us-east-1.amazonaws.com'"
+
+  reportFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: processing/        # folder containing your .py files and requirements.txt
+      Handler: app.lambda_handler # change to main.lambda_handler if the file is named main.py
+      Runtime: python3.14
+      Architectures:
+        - arm64
+      Environment:
+        Variables:
+          DATA_BUCKET: technical-assesnent-privatebucket-609092547002-us-east-1-an
+          DATA_KEY: data/SampleData1.csv
+      Policies:
+        - S3ReadPolicy:
+            BucketName: technical-assesnent-privatebucket-609092547002-us-east-1-an
+      Events:
+        GetReport:
+          Type: Api
+          Properties:
+            RestApiId: !Ref ReportApi
+            Path: /report
+            Method: get
+
+Outputs:
+  ReportApiUrl:
+    Description: "API Gateway endpoint URL for Prod stage"
+    Value: !Sub "https://${ReportApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}/Prod/report"
+  ReportFunctionArn:
+    Description: "Report Lambda Function ARN"
+    Value: !GetAtt reportFunction.Arn
+  ReportFunctionIamRole:
+    Description: "Implicit IAM Role created for reportFunction"
+    Value: !GetAtt reportFunctionRole.Arn

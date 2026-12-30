@@ -72,7 +72,7 @@
                 </div>
             </div>
         </section>
-                <!-- Results section-->
+               <!-- Results section-->
         <section id="Results">
             <div class="container px-4">
                 <div class="row gx-4 justify-content-center">
@@ -84,9 +84,9 @@
                         <ul class="mb-4">
                             <li><strong>Production KPIs:</strong> Total input records, average non-downtime cycle time, total defect count, active counts per machine, and overall error percentage.</li>
                             <li><strong>Data Quality Audit:</strong> Side-by-side comparison tables showing the original flagged rows alongside their cleaned and imputed versions.</li>
-                            <li><strong>API Delivery:</strong> Streamed directly in the browser via FastAPI's <code>/report</code> endpoint so the latest run is always one click away.</li>
+                            <li><strong>API Delivery:</strong> Streamed directly in the browser via AWS API Gateway and Lambda's <code>/report</code> endpoint so the latest run is always one click away.</li>
                         </ul>
-                        <a class="btn btn-lg btn-primary" href="/report" target="_blank" rel="noopener noreferrer">View PDF Report</a>
+                        <a class="btn btn-lg btn-primary" href="https://a8jg4p96xc.execute-api.us-east-1.amazonaws.com/Prod/report" target="_blank" rel="noopener noreferrer">View PDF Report</a>
                     </div>
                 </div>
             </div>

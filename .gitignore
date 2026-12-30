@@ -2,3 +2,7 @@ planning/
 .venv/
 __pycache__/
 *.py[cod]
+.aws-sam/
+**/.aws-sam/
+.vscode/
+.DS_Store
